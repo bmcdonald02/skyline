@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>skyline</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css"/>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vue/3.4.21/vue.global.prod.min.js"></script>
+
+    <style>
+        :root {
+            --bg:        #0b0f1a;
+            --surface:   #111827;
+            --border:    #1e2d40;
+            --muted:     #374151;
+            --text:      #e2e8f0;
+            --subtext:   #64748b;
+            --accent:    #38bdf8;
+            --blue:      #3b82f6;
+            --green:     #22c55e;
+            --red:       #ef4444;
+            --mono:      'Space Mono', monospace;
+            --sans:      'DM Sans', sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            font-family: var(--sans);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        #app {
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <app-header
+            :layers="layers"
+            :refreshing="refreshing"
+            @toggle-layer="toggleLayer"
+            @refresh="refresh"
+        ></app-header>
+
+        <div style="display:flex; flex:1; overflow:hidden;">
+            <map-view
+                :flights="flights"
+                :layers="layers"
+                :selected="selectedFlight"
+                :refresh-trigger="refreshTrigger"
+                @flight-select="selectedFlight = $event"
+            ></map-view>
+
+            <flight-sidebar
+                :flights="flights"
+                :selected="selectedFlight"
+                :loading="loading"
+                @select="selectedFlight = $event"
+            ></flight-sidebar>
+        </div>
+    </div>
+
+    <script src="components/AppHeader.js"></script>
+    <script src="components/MapView.js"></script>
+    <script src="components/FlightSidebar.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
